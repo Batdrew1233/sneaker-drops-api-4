@@ -1,10 +1,7 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Negative;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Sneaker {
@@ -13,11 +10,13 @@ public class Sneaker {
     private Long  id;
 
     @NotBlank
+    @Size(min = 2, message = "Model must be at least 2 characters")
     private String model;
 
     @Negative
     private double price;
 
+    @Min(1900)
     @Max(2026)
     private int releaseYear;
 
