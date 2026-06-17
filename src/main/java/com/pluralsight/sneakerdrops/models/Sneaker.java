@@ -1,17 +1,28 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Negative;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Sneaker {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long  id;
+
+    @NotBlank
     private String model;
+
+    @Negative
     private double price;
+
+    @Max(2026)
     private int releaseYear;
 
     @ManyToOne(optional = false)
+    @NotNull
     private Brand brand;
 
     public Sneaker() {
